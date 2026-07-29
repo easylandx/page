@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦊 EasyPageX — We're Making a Dent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void: #FF5A00;
+    --bg-panel: #0c1024;
+    --bg-panel-2: #10152e;
+    --cyan: #00E5FF;
+    --violet: #7B2FF7;
+    --magenta: #FF1F5C;
+    --ink: #150900;
+    --ink-dim: #5A2E00;
+    --line: rgba(21,9,0,0.18);
+    --grid: rgba(21,9,0,0.06);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(139,92,246,0.20), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(76,224,255,0.14), transparent 55%),
+      var(--bg-void);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:2;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background:rgba(6,8,20,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:19px; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+    color:#F2F4FF;
+  }
+  .logo .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 12px 2px var(--cyan);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .nav-links{display:flex; align-items:center; gap:28px;}
+  .nav-links a{
+    color:var(--ink-dim); text-decoration:none; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--bg-void);
+    background:var(--cyan);
+    padding:9px 18px;
+    border-radius:3px;
+    text-decoration:none;
+    letter-spacing:0.03em;
+    transition:transform 0.15s, box-shadow 0.15s;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow:0 0 20px rgba(76,224,255,0.5); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:88px 0 60px; position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--cyan);
+    font-size:12.5px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--cyan);
+  }
+  h1.headline{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 74px);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+    max-width:920px;
+  }
+  h1.headline .accent{
+    background:linear-gradient(100deg, #39FF14, #7CFF6B 60%, #B6FF00);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    margin-top:26px;
+    max-width:560px;
+    color:var(--ink-dim);
+    font-size:17px;
+    line-height:1.65;
+  }
+
+  /* ---------- VIDEO / MASCOT PANEL ---------- */
+  .stage{
+    margin:56px auto 0;
+    position:relative;
+    max-width:320px;
+  }
+  .stage-frame{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    aspect-ratio: 9 / 16;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .stage-frame video{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+  }
+  .hud{
+    position:absolute; inset:0; pointer-events:none;
+  }
+  .hud .corner{
+    position:absolute; width:26px; height:26px;
+    border-color:var(--cyan);
+    opacity:0.85;
+  }
+  .hud .corner.tl{ top:14px; left:14px; border-top:2px solid; border-left:2px solid; }
+  .hud .corner.tr{ top:14px; right:14px; border-top:2px solid; border-right:2px solid; }
+  .hud .corner.bl{ bottom:14px; left:14px; border-bottom:2px solid; border-left:2px solid; }
+  .hud .corner.br{ bottom:14px; right:14px; border-bottom:2px solid; border-right:2px solid; }
+  .hud .tag{
+    position:absolute; top:16px; left:52px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.12em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .hud .tag .rec{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--magenta);
+    box-shadow:0 0 8px var(--magenta);
+    animation:pulse 1.5s infinite;
+  }
+  .hud .id{
+    position:absolute; bottom:16px; right:52px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:rgba(231,234,246,0.7);
+    letter-spacing:0.08em;
+  }
+  .caption-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 6px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  .caption-bar span.name{ color:var(--ink); }
+
+  /* ---------- MANIFESTO / SCRIPT ---------- */
+  section.manifesto{
+    padding:120px 0 100px;
+    position:relative;
+  }
+  .manifesto-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .manifesto-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(26px,3.4vw,38px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .manifesto-head .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    letter-spacing:0.06em;
+    text-align:right;
+  }
+
+  .transcript{
+    max-width:840px;
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+  .line{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:22px;
+    align-items:start;
+  }
+  .line .tc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--violet);
+    padding-top:5px;
+    opacity:0.8;
+  }
+  .line p{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(18px,2.1vw,23px);
+    line-height:1.55;
+    font-weight:400;
+    color:var(--ink);
+  }
+  .line p em{
+    font-style:normal;
+    color:var(--cyan);
+  }
+  .line.emphasis p{
+    font-weight:600;
+    font-size:clamp(20px,2.6vw,28px);
+    background:linear-gradient(100deg, var(--ink), var(--cyan) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- MISSION / FEATURES STRIP ---------- */
+  section.mission{
+    padding:70px 0 110px;
+    border-top:1px solid var(--line);
+  }
+  .mission-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .mission-cell{
+    background:var(--bg-panel);
+    padding:34px 30px;
+  }
+  .mission-cell .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--cyan);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .mission-cell h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .mission-cell p{
+    color:var(--ink-dim);
+    font-size:14.5px;
+    line-height:1.6;
+  }
+
+  @media (max-width:760px){
+    .mission-grid{ grid-template-columns:1fr; }
+    .line{ grid-template-columns:40px 1fr; gap:14px; }
+  }
+
+  /* ---------- CTA ---------- */
+  section.cta{
+    padding:120px 0 140px;
+    text-align:center;
+    position:relative;
+  }
+  section.cta::before{
+    content:"";
+    position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:1px; height:70px;
+    background:linear-gradient(var(--line), transparent);
+  }
+  .cta-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .cta h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(30px,4.6vw,52px);
+    max-width:680px;
+    margin:0 auto 44px;
+    line-height:1.15;
+  }
+  .cta h2 .accent{
+    background:linear-gradient(100deg, #39FF14, #7CFF6B 60%, #B6FF00);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .btn-launch{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--bg-void);
+    background:linear-gradient(100deg, var(--cyan), #7fe8ff);
+    padding:19px 40px;
+    border-radius:6px;
+    text-decoration:none;
+    letter-spacing:0.01em;
+    box-shadow:0 0 0 1px rgba(76,224,255,0.4), 0 20px 60px -14px rgba(76,224,255,0.55);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-launch:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 0 1px rgba(76,224,255,0.6), 0 26px 70px -12px rgba(76,224,255,0.75);
+  }
+  .btn-launch .arrow{
+    transition:transform 0.18s ease;
+  }
+  .btn-launch:hover .arrow{ transform:translateX(4px); }
+
+  .cta-url{
+    display:block;
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+  }
+  footer .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-dim);
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>EASYPAGEX</div>
+    <a class="nav-cta" href="https://easypage.github.io" target="_blank" rel="noopener">Launch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Presented by Pagey — the EasyPageX mascot</div>
+    <h1 class="headline"><span class="accent">We're making a dent in the universe.</span></h1>
+
+    <div class="stage">
+      <div class="stage-frame">
+        <video autoplay muted loop controls playsinline preload="metadata">
+          <source src="pagey.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="hud">
+          <div class="tag"><span class="rec"></span>PAGEY // TRANSMISSION</div>
+          <div class="id">EPX-001 · LIVE FEED</div>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+      </div>
+      <div class="caption-bar">
+        <span><span class="name">Pagey</span> · Mascot &amp; Chief Presence Officer</span>
+        <span>00:00 — 00:33</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-eyebrow">Ready to make your dent?</div>
+    <h2><span class="accent">Give your business a presence<br>worth talking about.</span></h2>
+    <a class="btn-launch" href="https://easypage.github.io" target="_blank" rel="noopener">
+      EasyPageX <span class="arrow">→</span>
+    </a>
+    <span class="cta-url">easypage.github.io</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>EasyPageX © 2026</span>
+    <span>Presence, rebuilt.</span>
+  </div>
+</footer>
+
+</body>
+</html>
